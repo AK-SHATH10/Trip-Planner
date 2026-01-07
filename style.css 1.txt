@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #f22703;
+    color: rgb(14, 14, 14);
+    text-align: center;
+    padding: 20px;
+}
+
+main {
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.card {
+    background: rgb(255, 2, 2);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.createBtn {
+    width: 100%;
+    padding: 12px;
+    background: #ff0000;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+#createTripBtn:hover,
+button:hover {
+    opacity: 0.9;
+}

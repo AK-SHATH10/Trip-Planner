@@ -1,0 +1,145 @@
+/* ===== Reset & Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #fef6ee);
+}
+
+/* Center card */
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  width: 420px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(20, 20, 50, 0.08);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tab.active {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+}
+
+/* Forms */
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.form {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+.field {
+  margin: 10px 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.pw-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pw-toggle {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+/* Button */
+.primary {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #4f46e5;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Messages */
+.msg {
+  min-height: 18px;
+  margin-top: 6px;
+  color: #b91c1c;
+}
+
+.msg.success {
+  color: #0b6623;
+}
+
+.note {
+  margin-top: 12px;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 460px) {
+  .card {
+    width: 94vw;
+    padding: 16px;
+  }
+}

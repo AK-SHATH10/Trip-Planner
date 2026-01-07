@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Header -->
+    <header>
+        <h1> Travel Planner</h1>
+        
+    </header>
+
+    
+    <main>
+
+        
+        <section class="card">
+            <h2>Search Your Trips</h2>
+            <input type="text" id="search" placeholder="Search destination...">
+        </section>
+
+        
+        <section class="card">
+            <h2>Trip Summary</h2>
+            <p>Total Trips: <span id="total">0</span></p>
+            <p>Upcoming Trips: <span id="upcoming">0</span></p>
+        </section>
+
+    
+        <section class="card">
+            <h2>Your Trips</h2>
+            <ul id="tripList"></ul>
+        </section>
+
+        
+        <section class="card">
+            <h2>Quick Notes</h2>
+            <textarea id="note" placeholder="Write reminder..."></textarea>
+            <button id="saveNote">Save Note</button>
+            <p id="status"></p>
+        </section>
+
+        
+        <button class="createBtn" id="newTripBtn"> Add New Trip</button>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

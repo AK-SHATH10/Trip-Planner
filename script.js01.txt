@@ -1,0 +1,114 @@
+console.log("login/register script running");
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+const loginForm = $("#login-form");
+const registerForm = $("#register-form");
+const tabLogin = $("#tab-login");
+const tabRegister = $("#tab-register");
+const loginMsg = $("#login-msg");
+const registerMsg = $("#register-msg");
+
+function clearMsgs() {
+  loginMsg.textContent = "";
+  registerMsg.textContent = "";
+  loginMsg.classList.remove("success");
+  registerMsg.classList.remove("success");
+}
+
+function showLogin() {
+  loginForm.classList.remove("hidden");
+  registerForm.classList.add("hidden");
+  tabLogin.classList.add("active");
+  tabRegister.classList.remove("active");
+  clearMsgs();
+}
+
+function showRegister() {
+  registerForm.classList.remove("hidden");
+  loginForm.classList.add("hidden");
+  tabRegister.classList.add("active");
+  tabLogin.classList.remove("active");
+  clearMsgs();
+}
+
+tabLogin.addEventListener("click", showLogin);
+tabRegister.addEventListener("click", showRegister);
+
+$$(".pw-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.dataset.target);
+    if (input.type === "password") {
+      input.type = "text";
+      btn.textContent = "Hide";
+    } else {
+      input.type = "password";
+      btn.textContent = "Show";
+    }
+  });
+});
+
+function users() {
+  return JSON.parse(localStorage.getItem("users") || "{}");
+}
+
+function saveUser(user) {
+  const all = users();
+  all[user.email] = user;
+  localStorage.setItem("users", JSON.stringify(all));
+}
+
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+registerForm.addEventListener("submit", e => {
+  e.preventDefault();
+  clearMsgs();
+
+  const name = $("#reg-name").value.trim();
+  const email = $("#reg-email").value.trim().toLowerCase();
+  const pw = $("#reg-password").value;
+  const pw2 = $("#reg-password2").value;
+
+  if (!name || !email || !pw) {
+    registerMsg.textContent = "Fill all fields";
+    return;
+  }
+
+  if (!validEmail(email)) {
+    registerMsg.textContent = "Invalid email";
+    return;
+  }
+
+  if (pw !== pw2) {
+    registerMsg.textContent = "Passwords do not match";
+    return;
+  }
+
+  saveUser({ name, email, password: pw });
+  registerMsg.textContent = "Registered successfully";
+  registerMsg.classList.add("success");
+  registerForm.reset();
+  setTimeout(showLogin, 800);
+});
+
+loginForm.addEventListener("submit", e => {
+  e.preventDefault();
+  clearMsgs();
+
+  const email = $("#login-email").value.trim().toLowerCase();
+  const pw = $("#login-password").value;
+  const user = users()[email];
+
+  if (!user || user.password !== pw) {
+    loginMsg.textContent = "Invalid credentials";
+    return;
+  }
+
+  loginMsg.textContent = `Welcome ${user.name}`;
+  loginMsg.classList.add("success");
+});
+
+showLogin();
